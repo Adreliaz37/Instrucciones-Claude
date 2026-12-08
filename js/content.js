@@ -436,6 +436,9 @@ Antes de escribir código, explícame tu plan en pasos cortos.`, 'all', 'Prompt 
 ];
 
 window.MATERIALS = [
+  { cat: 'Emprendimiento', title: 'Introducción al Emprendimiento (presentación)', desc: 'Estructuras de negocio, EIN, licencias, seguro, crédito (5 C) y certificaciones. PDF, 19 MB.', url: '/materiales/introduccion-al-emprendimiento.pdf', type: 'Presentación' },
+  { cat: 'Emprendimiento', title: 'Mapa del modelo de negocio de Airbnb', desc: 'Diagrama de cómo Airbnb conecta huéspedes, anfitriones y experiencias, y cómo cobra comisiones. Fuente: Gary Fox.', url: 'https://www.garyfox.co/airbnb-business-model/', type: 'Caso de estudio' },
+  { cat: 'Emprendimiento', title: 'Airbnb en pocas palabras', desc: 'Ejemplo con números: en una reserva de $100, cuánto paga el huésped y cuánto recibe el anfitrión. Fuente: FourWeekMBA.', url: 'https://fourweekmba.com/airbnb-business-model/', type: 'Caso de estudio' },
   { cat: 'Claude', title: 'Documentación de Claude Code', desc: 'Guía oficial: instalación, comandos y buenas prácticas.', url: 'https://code.claude.com/docs/en/overview', type: 'Guía' },
   { cat: 'Claude', title: 'Inicio rápido de Claude Code', desc: 'Tu primera sesión, paso a paso (en inglés).', url: 'https://code.claude.com/docs/en/quickstart', type: 'Guía' },
   { cat: 'Claude', title: 'Claude Code en la web', desc: 'Usa Claude Code desde el navegador o el celular.', url: 'https://claude.ai/code', type: 'Herramienta' },
