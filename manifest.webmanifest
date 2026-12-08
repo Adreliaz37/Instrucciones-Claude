@@ -1,0 +1,11 @@
+{
+  "name": "Ruta Claude Code · Instituto del Progreso Latino",
+  "short_name": "Ruta IDPL",
+  "description": "Guía paso a paso, materiales y recordatorios para estudiantes del Instituto del Progreso Latino.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0E3A5B",
+  "icons": [{ "src": "/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

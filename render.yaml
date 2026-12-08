@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ruta-claude-idpl
+    runtime: static
+    buildCommand: echo "Sitio estático, sin build"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ruta Claude Code · Instituto del Progreso Latino</title>
+  <meta name="description" content="Guía paso a paso para estudiantes del Instituto del Progreso Latino: Claude Code, GitHub y Render. Materiales de clase y recordatorios.">
+  <meta name="theme-color" content="#0E3A5B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="Inicio">
+        <img src="/img/icon.svg" alt="" width="34" height="34">
+        <span><strong>Ruta Claude</strong><small>Instituto del Progreso Latino</small></span>
+      </a>
+      <nav class="topnav" aria-label="Secciones">
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#ruta" data-nav="ruta">Paso a paso</a>
+        <a href="#materiales" data-nav="materiales">Materiales</a>
+        <a href="#recordatorios" data-nav="recordatorios">Recordatorios</a>
+        <a href="#ayuda" data-nav="ayuda">Ayuda</a>
+      </nav>
+      <div class="os-switch" role="group" aria-label="Tu sistema operativo">
+        <button type="button" data-os="mac" aria-pressed="true">Mac</button>
+        <button type="button" data-os="win" aria-pressed="false">Windows</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INICIO -->
+    <section class="view" id="view-inicio" data-view="inicio">
+      <div class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Programa de tecnología · Estudiantes IDPL</p>
+          <h1>De cero a tu app <span class="hl">publicada en internet</span>.</h1>
+          <p class="lead">La guía oficial de la clase para configurar <strong>Claude Code</strong>, guardar tu trabajo en <strong>GitHub</strong> y publicarlo en <strong>Render</strong>. Un paso a la vez, a tu ritmo, desde tu celular o tu computadora.</p>
+          <div class="hero__cta">
+            <a href="#ruta" class="btn btn--primary" data-nav="ruta" id="cta-continue">Empezar la ruta</a>
+            <a href="#materiales" class="btn btn--ghost" data-nav="materiales">Ver materiales</a>
+          </div>
+          <ul class="trust">
+            <li><span>⏱</span> 2–3 horas en total</li>
+            <li><span>💻</span> Mac o Windows</li>
+            <li><span>💾</span> Tu progreso se guarda solo</li>
+          </ul>
+        </div>
+        <div class="hero__card" aria-label="Tu progreso">
+          <div class="ring" id="ring" style="--p:0">
+            <div class="ring__inner"><strong id="ring-pct">0%</strong><small>completado</small></div>
+          </div>
+          <p class="hero__next">Siguiente paso:</p>
+          <p class="hero__next-title" id="next-step-title">Antes de empezar</p>
+          <a href="#ruta" class="btn btn--accent btn--block" data-nav="ruta" id="next-step-btn">Continuar</a>
+        </div>
+      </div>
+
+      <h2 class="section-title">La arquitectura de la clase</h2>
+      <p class="section-sub">Casi todas las aplicaciones que vamos a construir siguen este mismo camino.</p>
+      <ol class="pipeline">
+        <li><div class="pipe__icon" style="--c:#D97757">✳</div><h3>Claude Code</h3><p>Le describes lo que quieres en español y escribe el código contigo.</p></li>
+        <li><div class="pipe__icon" style="--c:#24292F">⌥</div><h3>GitHub</h3><p>Guarda tu código en la nube, con historial de cada cambio.</p></li>
+        <li><div class="pipe__icon" style="--c:#6E56CF">▲</div><h3>Render</h3><p>Toma tu código de GitHub y lo publica con un enlace real.</p></li>
+        <li><div class="pipe__icon" style="--c:#1F8A5B">🌎</div><h3>Tu app en vivo</h3><p>Cada vez que subes un cambio, Render la actualiza sola.</p></li>
+      </ol>
+
+      <h2 class="section-title">Módulos de la ruta</h2>
+      <div class="modules" id="modules-grid"></div>
+    </section>
+
+    <!-- RUTA -->
+    <section class="view" id="view-ruta" data-view="ruta" hidden>
+      <div class="ruta">
+        <aside class="stepper" aria-label="Lista de pasos">
+          <div class="stepper__head">
+            <strong>Paso a paso</strong>
+            <span id="stepper-count">0 / 0</span>
+          </div>
+          <div class="bar"><div class="bar__fill" id="bar-fill"></div></div>
+          <ol id="stepper-list"></ol>
+          <button type="button" class="link-btn" id="reset-progress">Reiniciar mi progreso</button>
+        </aside>
+        <article class="step" id="step" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- MATERIALES -->
+    <section class="view" id="view-materiales" data-view="materiales" hidden>
+      <h1 class="page-title">Materiales de la clase</h1>
+      <p class="section-sub">Todo lo que necesitas en un solo lugar. Usa los filtros para encontrar rápido.</p>
+      <div class="search">
+        <input type="search" id="mat-search" placeholder="Buscar material… (ej. API, Render, git)" aria-label="Buscar materiales">
+      </div>
+      <div class="chips" id="mat-chips" role="tablist" aria-label="Categorías"></div>
+      <div class="cards" id="mat-list"></div>
+
+      <h2 class="section-title">Hoja de comandos</h2>
+      <p class="section-sub">Los comandos que más vas a usar. Toca para copiar.</p>
+      <div class="cheats" id="cheats"></div>
+
+      <h2 class="section-title">Glosario</h2>
+      <dl class="glossary" id="glossary"></dl>
+    </section>
+
+    <!-- RECORDATORIOS -->
+    <section class="view" id="view-recordatorios" data-view="recordatorios" hidden>
+      <h1 class="page-title">Recordatorios</h1>
+      <p class="section-sub">Tus pendientes de la clase. Se guardan en este dispositivo y puedes agregarlos a tu calendario.</p>
+
+      <form class="reminder-form" id="reminder-form">
+        <label class="field">
+          <span>¿Qué tienes que hacer?</span>
+          <input type="text" id="rem-title" required maxlength="120" placeholder="Ej. Terminar el deploy en Render">
+        </label>
+        <div class="field-row">
+          <label class="field"><span>Fecha</span><input type="date" id="rem-date" required></label>
+          <label class="field"><span>Hora</span><input type="time" id="rem-time" value="18:00"></label>
+        </div>
+        <button class="btn btn--primary" type="submit">Agregar recordatorio</button>
+        <button class="btn btn--ghost" type="button" id="notif-btn">Activar notificaciones</button>
+      </form>
+
+      <h2 class="section-title small">Mis recordatorios</h2>
+      <ul class="reminders" id="reminders"></ul>
+
+      <h2 class="section-title small">Protocolo de cada sesión</h2>
+      <div class="protocol">
+        <div><h3>Antes de clase</h3><ul><li>Computadora cargada y conectada a Wi-Fi</li><li>Sabes tu usuario de GitHub y Claude</li><li>Hiciste <code>git pull</code> en tu proyecto</li></ul></div>
+        <div><h3>Durante la clase</h3><ul><li>Trabaja dentro de la carpeta del proyecto</li><li>Haz <em>commit</em> cada vez que algo funcione</li><li>Pregunta: no hay preguntas tontas</li></ul></div>
+        <div><h3>Al terminar</h3><ul><li><code>git push</code> para guardar en GitHub</li><li>Revisa que Render terminó el deploy</li><li>Anota tu próximo paso aquí</li></ul></div>
+      </div>
+    </section>
+
+    <!-- AYUDA -->
+    <section class="view" id="view-ayuda" data-view="ayuda" hidden>
+      <h1 class="page-title">Ayuda y soluciones</h1>
+      <p class="section-sub">Los errores más comunes y cómo resolverlos. Si nada funciona, copia el error completo y pégaselo a Claude: es muy bueno explicándolos.</p>
+      <div class="faq" id="faq"></div>
+      <div class="callout callout--info">
+        <strong>¿Sigues atorado?</strong>
+        <p>Toma una captura de pantalla del error, anota en qué paso estás y llévalo a la próxima sesión o compártelo con tu instructor por el canal de la clase.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottomnav" aria-label="Navegación principal">
+    <a href="#inicio" data-nav="inicio"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
+    <a href="#ruta" data-nav="ruta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h10"/><circle cx="19" cy="6" r="1.5"/></svg>Pasos</a>
+    <a href="#materiales" data-nav="materiales"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>Material</a>
+    <a href="#recordatorios" data-nav="recordatorios"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Avisos</a>
+    <a href="#ayuda" data-nav="ayuda"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/></svg>Ayuda</a>
+  </nav>
+
+  <footer class="footer">
+    <p>Hecho para los estudiantes del <strong>Instituto del Progreso Latino</strong> · Chicago</p>
+    <p class="muted">Los servicios externos (Anthropic, GitHub, Render) cambian sus pantallas con frecuencia. Si algo se ve distinto, busca el botón con el mismo nombre.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/content.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
