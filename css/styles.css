@@ -329,3 +329,76 @@ details.more summary { cursor: pointer; font-weight: 700; padding: 14px 0; color
   .inst-cta { flex-direction: column; align-items: stretch; text-align: center; }
 }
 .tag--emprendimiento { background: #E0F2FB; color: #0B6E99; }
+
+/* ============ Claude Code en el celular ============ */
+.eyebrow--dark { color: var(--accent-2); }
+.mobile-banner { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 18px 22px; background: #fff; border: 1.5px solid var(--accent); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; }
+.mobile-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); color: var(--ink); }
+.mobile-banner__icon { font-size: 1.8rem; }
+.mobile-banner span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.mobile-banner small { color: var(--muted); font-size: .9rem; }
+.mobile-banner__go { font-size: 1.4rem; color: var(--accent-2); font-weight: 800; }
+.phones { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: ph; }
+.phone-step { display: flex; flex-direction: column; gap: 18px; }
+.phone { width: 100%; max-width: 230px; margin: 0 auto; aspect-ratio: 9 / 18.5; background: #111A24; border-radius: 34px; padding: 9px; position: relative; box-shadow: var(--shadow-lg); }
+.phone__notch { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 62px; height: 16px; background: #111A24; border-radius: 999px; z-index: 2; }
+.phone__screen { height: 100%; background: #FAF9F6; border-radius: 26px; overflow: hidden; padding: 38px 12px 14px; font-size: .72rem; display: flex; flex-direction: column; }
+.ps { display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.ps__bar { font-size: .78rem; color: var(--ink-2); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ps__bar b { margin-left: 6px; color: var(--ink); }
+.ps__hl { background: var(--accent) !important; color: #fff !important; font-weight: 700; box-shadow: 0 0 0 3px rgba(232,131,58,.25); }
+.ps__search { background: #ECE8E0; border-radius: 10px; padding: 7px 10px; color: var(--ink-2); }
+.ps__app { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px; padding: 8px; border: 1px solid var(--line); }
+.ps__app small { display: block; color: var(--muted); }
+.ps__app > div:nth-child(2) { flex: 1; line-height: 1.25; }
+.ps__appicon { width: 34px; height: 34px; border-radius: 9px; background: #D97757; color: #fff; display: grid; place-items: center; font-size: 1.1rem; }
+.ps__get { background: var(--accent); color: #fff; font-weight: 800; border-radius: 999px; padding: 4px 10px; box-shadow: 0 0 0 3px rgba(232,131,58,.25); }
+.ps__shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex: 1; }
+.ps__shots i { background: linear-gradient(180deg, #E8E2D7, #F3EFE8); border-radius: 8px; }
+.ps__login { text-align: center; background: var(--navy); color: #fff; border-radius: 10px; padding: 8px; font-weight: 700; }
+.ps__menu { display: grid; gap: 6px; }
+.ps__menu div, .ps__picker div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.ps__note { margin-top: auto; text-align: center; color: var(--accent-2); font-weight: 700; }
+.ps__space { flex: 1; }
+.ps__picker { display: grid; gap: 5px; background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 6px 18px rgba(20,34,49,.14); }
+.ps__picker div { border: 0; background: #F6F3EE; }
+.ps__input { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; color: var(--muted); }
+.ps__chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.ps__chips span { background: #ECE8E0; border-radius: 999px; padding: 3px 8px; font-size: .66rem; }
+.ps__msg { background: #fff; border: 1px solid var(--line); border-radius: 12px 12px 12px 4px; padding: 8px 10px; }
+.ps__msg--me { background: var(--navy); color: #fff; border: 0; border-radius: 12px 12px 4px 12px; margin-left: 18px; }
+.ps__changes { margin-top: auto; display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.ps__changes span { flex: 1; font-weight: 700; }
+.ps__changes .add { color: var(--green); }
+.ps__changes .del { color: #C8471E; }
+.ps__pr { text-align: center; background: var(--accent); color: #fff; font-weight: 800; border-radius: 10px; padding: 8px; box-shadow: 0 0 0 3px rgba(232,131,58,.25); }
+.phone-step__txt { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); flex: 1; }
+.phone-step__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 8px; }
+.phone-step__txt h2 { font-size: 1.1rem; }
+.phone-step__txt p { margin: 0 0 10px; font-size: .94rem; color: var(--ink-2); }
+.phone-step__hint { background: var(--blue-bg); border-radius: 10px; padding: 10px 12px; font-size: .86rem !important; }
+.store-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.store-btn { flex: 1; text-align: center; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: .86rem; padding: 10px 12px; border-radius: 10px; min-height: 44px; display: grid; place-items: center; white-space: nowrap; }
+.store-btn:hover { background: #000; color: #fff; }
+.mobile-tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+.mobile-tips > div { background: #FFF7EE; border-radius: var(--radius); padding: 18px; }
+.mobile-tips h3 { font-size: 1rem; }
+.mobile-tips p { margin: 0; font-size: .92rem; color: var(--ink-2); }
+.small-note { font-size: .85rem; margin-top: 18px; }
+@media (max-width: 1020px) {
+  .phones { grid-template-columns: repeat(4, minmax(250px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; -webkit-overflow-scrolling: touch; }
+  .phone-step { scroll-snap-align: center; }
+  .bottomnav { grid-template-columns: repeat(6, 1fr); }
+  .bottomnav a { font-size: .64rem; }
+}
+@media (max-width: 680px) {
+  .phones { grid-template-columns: 1fr; overflow: visible; scroll-snap-type: none; padding: 0; gap: 14px; }
+  .phone-step { flex-direction: row; align-items: flex-start; gap: 12px; }
+  .phone { flex: none; width: 230px; max-width: none; zoom: .5; margin: 0; border-radius: 40px; }
+  .phone-step__txt { padding: 14px; }
+  .phone-step__num { width: 28px; height: 28px; font-size: .9rem; margin-bottom: 4px; }
+  .phone-step__txt h2 { font-size: 1.02rem; margin-bottom: 6px; }
+  .phone-step__txt p { font-size: .9rem; }
+  .store-btns { flex-direction: column; }
+  .mobile-tips { grid-template-columns: 1fr; }
+}

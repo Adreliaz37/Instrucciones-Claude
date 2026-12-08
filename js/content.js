@@ -414,7 +414,8 @@ Antes de escribir código, explícame tu plan en pasos cortos.`, 'all', 'Prompt 
         <li>Claude trabaja en la nube y sube los cambios a GitHub (en una rama nueva o con un <em>pull request</em>).</li>
         <li>Cuando los cambios llegan a <code>main</code>, Render publica solo.</li>
       </ol>
-      ${tip('Ideal para cambios rápidos desde el celular: <em>“Cambia el título de la página principal a …”</em>.')}`
+      ${tip('Ideal para cambios rápidos desde el celular: <em>“Cambia el título de la página principal a …”</em>.')}
+      <p><a class="btn btn--accent" href="#celular">Ver la guía en 4 pantallas 📱</a></p>`
   },
   {
     id: 'final', module: 'extra', time: '2 min',

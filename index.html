@@ -26,6 +26,7 @@
       <nav class="topnav" aria-label="Secciones">
         <a href="#inicio" data-nav="inicio">Inicio</a>
         <a href="#ruta" data-nav="ruta">Paso a paso</a>
+        <a href="#celular" data-nav="celular">En tu celular</a>
         <a href="#materiales" data-nav="materiales">Materiales</a>
         <a href="#recordatorios" data-nav="recordatorios">Recordatorios</a>
         <a href="#ayuda" data-nav="ayuda">Ayuda</a>
@@ -65,6 +66,12 @@
         </div>
       </div>
 
+      <a href="#celular" class="mobile-banner" data-nav="celular">
+        <span class="mobile-banner__icon" aria-hidden="true">📱</span>
+        <span><strong>¿Tienes Claude Pro? Programa desde tu celular.</strong><small>4 pantallas para abrir tu proyecto con Claude Code en el teléfono.</small></span>
+        <span class="mobile-banner__go" aria-hidden="true">→</span>
+      </a>
+
       <h2 class="section-title">La arquitectura de la clase</h2>
       <p class="section-sub">Casi todas las aplicaciones que vamos a construir siguen este mismo camino.</p>
       <ol class="pipeline">
@@ -76,6 +83,66 @@
 
       <h2 class="section-title">Módulos de la ruta</h2>
       <div class="modules" id="modules-grid"></div>
+    </section>
+
+    <!-- CELULAR -->
+    <section class="view" id="view-celular" data-view="celular" hidden>
+      <p class="eyebrow eyebrow--dark">Para estudiantes con Claude Pro</p>
+      <h1 class="page-title">Claude Code en tu celular</h1>
+      <p class="section-sub">Trabaja en tu proyecto desde el teléfono, sin computadora. Claude trabaja en la nube y guarda los cambios en tu repositorio de GitHub.</p>
+      <ol class="phones">
+        <li class="phone-step">
+          <div class="phone" aria-hidden="true"><div class="phone__notch"></div><div class="phone__screen"><div class="ps ps--store">
+              <div class="ps__search">🔍 Claude</div>
+              <div class="ps__app"><div class="ps__appicon">✳</div><div><b>Claude</b><small>Anthropic</small></div><span class="ps__get">Obtener</span></div>
+              <div class="ps__shots"><i></i><i></i><i></i></div>
+              <div class="ps__login">Iniciar sesión</div>
+            </div></div></div>
+          <div class="phone-step__txt"><span class="phone-step__num">1</span><h2>Descarga la app de Claude</h2><p>Busca <b>Claude</b> de <b>Anthropic</b> en tu tienda de apps, instálala e inicia sesión con tu cuenta <b>Pro</b>.</p>
+            <div class="store-btns"><a class="store-btn" href="https://apps.apple.com/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener"> App Store</a><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">▶ Google Play</a></div></div>
+        </li>
+        <li class="phone-step">
+          <div class="phone" aria-hidden="true"><div class="phone__notch"></div><div class="phone__screen"><div class="ps">
+              <div class="ps__bar">☰ <b>Claude</b></div>
+              <div class="ps__menu">
+                <div>💬 Chats</div><div>📁 Proyectos</div>
+                <div class="ps__hl">⌨️ Code</div>
+              </div>
+              <div class="ps__note">Toca <b>Code</b></div>
+            </div></div></div>
+          <div class="phone-step__txt"><span class="phone-step__num">2</span><h2>Abre la sección Code</h2><p>Abre el menú y toca <b>Code</b>. Ahí viven tus sesiones de programación.</p>
+            <p class="phone-step__hint">¿No ves <b>Code</b>? Revisa que entraste con la cuenta Pro. Si sigue sin aparecer, avísale a tu instructor.</p></div>
+        </li>
+        <li class="phone-step">
+          <div class="phone" aria-hidden="true"><div class="phone__notch"></div><div class="phone__screen"><div class="ps">
+              <div class="ps__bar">‹ <b>Code</b></div>
+              <div class="ps__space"></div>
+              <div class="ps__picker"><div class="ps__hl">📦 tu-usuario/mi-primera-app</div><div>📦 tu-usuario/otro-proyecto</div><div>🌿 main</div></div>
+              <div class="ps__input">Describe tu tarea…</div>
+              <div class="ps__chips"><span class="ps__hl">📦 mi-primera-app</span><span>🌿 main</span></div>
+            </div></div></div>
+          <div class="phone-step__txt"><span class="phone-step__num">3</span><h2>Elige tu repositorio</h2><p>Toca el selector que está <b>debajo del cuadro de texto</b>, elige el repositorio de tu proyecto y deja la rama <b>main</b>.</p>
+            <p class="phone-step__hint"><b>Solo la primera vez:</b> te pedirá conectar GitHub. Toca el aviso, autoriza en GitHub y regresa. Si no te sale en el celular, hazlo una vez en <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> desde el navegador.</p></div>
+        </li>
+        <li class="phone-step">
+          <div class="phone" aria-hidden="true"><div class="phone__notch"></div><div class="phone__screen"><div class="ps">
+              <div class="ps__bar">‹ <b>mi-primera-app</b></div>
+              <div class="ps__msg ps__msg--me">Agrega un botón de contacto en la página principal</div>
+              <div class="ps__msg">Listo. Agregué el botón y lo probé ✅</div>
+              <div class="ps__changes"><span>Changes</span><b class="add">+42</b><b class="del">−18</b></div>
+              <div class="ps__pr">Create PR</div>
+            </div></div></div>
+          <div class="phone-step__txt"><span class="phone-step__num">4</span><h2>Escribe y empieza a trabajar</h2><p>Describe lo que quieres cambiar y envíalo. Claude trabaja en la nube y guarda tus cambios en una rama nueva.</p>
+            <p>Toca <b>Changes</b> para ver qué cambió. Si te gusta, toca <b>Create PR</b> y haz <b>merge</b> en GitHub. Render publica la nueva versión solo.</p></div>
+        </li>
+      </ol>
+
+      <div class="mobile-tips">
+        <div><h3>💡 Escribe tareas claras</h3><p>“En la página de inicio, cambia el título a ‘Bienvenidos’ y haz el botón naranja más grande en celular.”</p></div>
+        <div><h3>🔁 Una tarea, una sesión</h3><p>Cada tarea nueva abre su propia sesión y su propia rama. Así no se mezclan los cambios.</p></div>
+        <div><h3>🔒 Nunca pegues claves</h3><p>No escribas API keys ni contraseñas en el chat. Esas van en Render, en <b>Environment</b>.</p></div>
+      </div>
+      <p class="muted small-note">La app de Claude se actualiza seguido. Si un botón se ve distinto, busca el que tenga el mismo nombre.</p>
     </section>
 
     <!-- INSTITUTO -->
@@ -194,6 +261,7 @@
   <nav class="bottomnav" aria-label="Navegación principal">
     <a href="#inicio" data-nav="inicio"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
     <a href="#ruta" data-nav="ruta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h10"/><circle cx="19" cy="6" r="1.5"/></svg>Pasos</a>
+    <a href="#celular" data-nav="celular"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Celular</a>
     <a href="#materiales" data-nav="materiales"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>Material</a>
     <a href="#recordatorios" data-nav="recordatorios"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Avisos</a>
     <a href="#ayuda" data-nav="ayuda"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/></svg>Ayuda</a>

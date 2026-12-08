@@ -200,7 +200,7 @@
   /* ---------- Router ---------- */
   function route() {
     const [view, sub] = (location.hash.slice(1) || 'inicio').split('/');
-    const v = ['inicio', 'instituto', 'ruta', 'materiales', 'recordatorios', 'ayuda'].includes(view) ? view : 'inicio';
+    const v = ['inicio', 'instituto', 'ruta', 'celular', 'materiales', 'recordatorios', 'ayuda'].includes(view) ? view : 'inicio';
     $$('.view').forEach(s => s.hidden = s.dataset.view !== v);
     $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === v));
     $$('[data-nav]').forEach(a => a.dataset.nav === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
