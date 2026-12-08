@@ -86,8 +86,10 @@
     const isDone = done.has(s.id);
     $('#step').innerHTML = `
       <div class="step__meta"><span class="pill">${mod.icon} ${mod.name}</span><span class="pill pill--soft">Paso ${i + 1} de ${STEPS.length}</span><span class="pill pill--soft">⏱ ${s.time}</span></div>
+      <div class="step__mprog" aria-hidden="true"><div class="bar"><div class="bar__fill" style="width:${(i + 1) / STEPS.length * 100}%"></div></div></div>
       <h1 class="step__title">${s.title}</h1>
       <p class="step__summary">${s.summary}</p>
+      ${window.renderShots ? window.renderShots(s.id) : ''}
       <div class="step__body">${s.body}</div>
       <div class="step__actions">
         <button type="button" class="btn ${isDone ? 'btn--done' : 'btn--accent'} btn--block" id="mark-done">${isDone ? '✓ Hecho · toca para desmarcar' : 'Marcar como hecho y continuar'}</button>
@@ -96,6 +98,11 @@
           ${next ? `<a class="btn btn--ghost" href="#ruta/${next.id}">Siguiente →</a>` : ''}
         </div>
       </div>`;
+    $('#step-bar').innerHTML = `
+      ${prev ? `<a class="sb-btn" href="#ruta/${prev.id}" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>` : '<span class="sb-btn is-off"></span>'}
+      <button type="button" class="sb-main ${isDone ? 'is-done' : ''}" id="mark-done-bar">${isDone ? '✓ Hecho' : 'Marcar hecho'}<small>Paso ${i + 1} de ${STEPS.length}</small></button>
+      ${next ? `<a class="sb-btn" href="#ruta/${next.id}" aria-label="Paso siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>` : '<span class="sb-btn is-off"></span>'}`;
+    $('#mark-done-bar').addEventListener('click', () => $('#mark-done').click());
     $('#mark-done').addEventListener('click', () => {
       if (done.has(s.id)) { done.delete(s.id); save(); renderStep(s.id); toast('Paso desmarcado'); return; }
       done.add(s.id); save();
@@ -104,7 +111,7 @@
       if (!next) renderStep(s.id);
     });
     renderStepper();
-    $('#stepper-list .is-current')?.scrollIntoView({ block: 'nearest' });
+    { const cur = $('#stepper-list .is-current'), box = $('.stepper'); if (cur && box && box.scrollHeight > box.clientHeight) box.scrollTop = cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight; }
   }
   const save = () => { store.set('done', [...done]); renderProgress(); renderStepper(); };
 
@@ -204,10 +211,53 @@
     $$('.view').forEach(s => s.hidden = s.dataset.view !== v);
     $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === v));
     $$('[data-nav]').forEach(a => a.dataset.nav === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.body.dataset.view = v;
     if (v === 'ruta') renderStep(sub || current);
+    updateQR(v);
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+
+  /* ---------- QR: abre esta misma página en el celular ---------- */
+  const VIEW_NAMES = { inicio: 'Inicio', ruta: 'Paso a paso', celular: 'Claude Code en tu celular', materiales: 'Materiales', recordatorios: 'Recordatorios', ayuda: 'Ayuda', instituto: 'El Instituto' };
+  const qrSvg = text => {
+    if (typeof qrcode !== 'function') return '';
+    const q = qrcode(0, 'M'); q.addData(text); q.make();
+    return q.createSvgTag({ scalable: true, margin: 1 });
+  };
+  const pageURL = () => location.origin + '/' + (location.hash || '#inicio');
+  function updateQR(v) {
+    const hereQRs = $$('[data-qr="here"]');
+    if (hereQRs.length) {
+      const url = v === 'ruta' ? location.origin + '/#ruta/' + current : pageURL();
+      const svg = qrSvg(url);
+      hereQRs.forEach(el => { el.innerHTML = svg; });
+      const st = v === 'ruta' ? STEPS.find(x => x.id === current) : null;
+      $('#qr-dock-label').textContent = st ? 'Paso: ' + st.title : VIEW_NAMES[v] || 'Esta página';
+    }
+    const routeQR = $('[data-qr="ruta"]');
+    if (routeQR && !routeQR.dataset.done) { routeQR.innerHTML = qrSvg(location.origin + '/#ruta'); routeQR.dataset.done = '1'; }
+  }
+  const dock = $('#qr-dock');
+  const setDock = open => { dock.classList.toggle('is-min', !open); $('#qr-toggle').setAttribute('aria-expanded', String(open)); store.set('qrOpen', open); };
+  $('#qr-toggle').addEventListener('click', () => setDock(dock.classList.contains('is-min')));
+  setDock(store.get('qrOpen', true));
+
+  /* ---------- Deslizar entre pasos en el celular ---------- */
+  let tx = null, ty = null;
+  $('#step').addEventListener('touchstart', e => {
+    if (e.target.closest('pre, .shots__row, .chips, input, textarea')) { tx = null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  $('#step').addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) < 80 || Math.abs(dy) > 60) return;
+    const i = STEPS.findIndex(s => s.id === current);
+    const target = STEPS[i + (dx < 0 ? 1 : -1)];
+    if (target) location.hash = '#ruta/' + target.id;
+  }, { passive: true });
 
   renderProgress(); renderMaterials(); renderReminders(); route();
 

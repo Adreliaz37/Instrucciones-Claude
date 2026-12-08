@@ -16,12 +16,12 @@ const tip = (html, kind = 'tip') => `<div class="callout callout--${kind}">${htm
 const ext = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt} ↗</a>`;
 
 window.MODULES = [
-  { id: 'prep',    name: 'Preparación',      icon: '🧭', desc: 'Lo que necesitas antes de comenzar.' },
-  { id: 'cuentas', name: 'Tus cuentas',      icon: '🔑', desc: 'GitHub, Claude y Render: crea tus accesos.' },
-  { id: 'compu',   name: 'Tu computadora',   icon: '💻', desc: 'Instala Git, Node.js y Claude Code.' },
-  { id: 'proyecto',name: 'Tu proyecto',      icon: '🛠', desc: 'Crea el repositorio y construye con Claude.' },
-  { id: 'deploy',  name: 'Publicar',         icon: '🚀', desc: 'Despliega en Render y comparte tu enlace.' },
-  { id: 'extra',   name: 'Siguiente nivel',  icon: '⭐', desc: 'Claude Code en la web y buenas prácticas.' }
+  { id: 'prep',    name: 'Preparación',      icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>', desc: 'Lo que necesitas antes de comenzar.' },
+  { id: 'cuentas', name: 'Tus cuentas',      icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>', desc: 'GitHub, Claude y Render: crea tus accesos.' },
+  { id: 'compu',   name: 'Tu computadora',   icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>', desc: 'Instala Git, Node.js y Claude Code.' },
+  { id: 'proyecto',name: 'Tu proyecto',      icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>', desc: 'Crea el repositorio y construye con Claude.' },
+  { id: 'deploy',  name: 'Publicar',         icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c2-6 7-9 15-9 0 8-3 13-9 15z"/><circle cx="15" cy="9" r="1.5"/></svg>', desc: 'Despliega en Render y comparte tu enlace.' },
+  { id: 'extra',   name: 'Siguiente nivel',  icon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>', desc: 'Claude Code en la web y buenas prácticas.' }
 ];
 
 window.STEPS = [

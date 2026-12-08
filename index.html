@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/img/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -45,29 +45,47 @@
         <div class="hero__copy">
           <p class="eyebrow">Programa de tecnología · Estudiantes IDPL</p>
           <h1>De cero a tu app <span class="hl">publicada en internet</span>.</h1>
-          <p class="lead">La guía oficial de la clase para configurar <strong>Claude Code</strong>, guardar tu trabajo en <strong>GitHub</strong> y publicarlo en <strong>Render</strong>. Un paso a la vez, a tu ritmo, desde tu celular o tu computadora.</p>
+          <p class="lead">La guía de la clase para configurar <strong>Claude Code</strong>, guardar tu trabajo en <strong>GitHub</strong> y publicarlo en <strong>Render</strong>. Un paso a la vez, a tu ritmo.</p>
           <div class="hero__cta">
             <a href="#ruta" class="btn btn--primary" data-nav="ruta" id="cta-continue">Empezar la ruta</a>
-            <a href="#materiales" class="btn btn--ghost" data-nav="materiales">Ver materiales</a>
+            <a href="#celular" class="btn btn--ghost" data-nav="celular">Usar en mi celular</a>
           </div>
           <ul class="trust">
-            <li><span>⏱</span> 2–3 horas en total</li>
-            <li><span>💻</span> Mac o Windows</li>
-            <li><span>💾</span> Tu progreso se guarda solo</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2–3 horas en total</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>Mac o Windows</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu progreso se guarda solo</li>
           </ul>
         </div>
-        <div class="hero__card" aria-label="Tu progreso">
+        <div class="hero__art" aria-hidden="true"><img src="/img/hero.svg" alt="" width="880" height="720"></div>
+      </div>
+
+      <div class="home-strip">
+        <div class="progress-card" aria-label="Tu progreso">
           <div class="ring" id="ring" style="--p:0">
-            <div class="ring__inner"><strong id="ring-pct">0%</strong><small>completado</small></div>
+            <div class="ring__inner"><strong id="ring-pct">0%</strong><small>listo</small></div>
           </div>
-          <p class="hero__next">Siguiente paso:</p>
-          <p class="hero__next-title" id="next-step-title">Antes de empezar</p>
-          <a href="#ruta" class="btn btn--accent btn--block" data-nav="ruta" id="next-step-btn">Continuar</a>
+          <div class="progress-card__txt">
+            <p class="hero__next">Tu siguiente paso</p>
+            <p class="hero__next-title" id="next-step-title">Antes de empezar</p>
+            <a href="#ruta" class="btn btn--accent" data-nav="ruta" id="next-step-btn">Continuar</a>
+          </div>
+        </div>
+        <div class="scan-card" id="scan-card">
+          <div class="scan-card__qr" data-qr="ruta" aria-hidden="true"></div>
+          <div class="scan-card__txt">
+            <p class="hero__next">Sigue en tu celular</p>
+            <p class="scan-card__title">Escanea con la cámara</p>
+            <p class="scan-card__desc">Abre la ruta en tu teléfono y ve los pasos ahí mientras trabajas en la computadora.</p>
+          </div>
+        </div>
+        <div class="onphone-card">
+          <span class="onphone-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+          <div><strong>Ya estás en tu celular</strong><small>Deja la computadora abierta y sigue cada paso desde aquí.</small></div>
         </div>
       </div>
 
       <a href="#celular" class="mobile-banner" data-nav="celular">
-        <span class="mobile-banner__icon" aria-hidden="true">📱</span>
+        <span class="mobile-banner__icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
         <span><strong>¿Tienes Claude Pro? Programa desde tu celular.</strong><small>4 pantallas para abrir tu proyecto con Claude Code en el teléfono.</small></span>
         <span class="mobile-banner__go" aria-hidden="true">→</span>
       </a>
@@ -75,10 +93,10 @@
       <h2 class="section-title">La arquitectura de la clase</h2>
       <p class="section-sub">Casi todas las aplicaciones que vamos a construir siguen este mismo camino.</p>
       <ol class="pipeline">
-        <li><div class="pipe__icon" style="--c:#D97757">✳</div><h3>Claude Code</h3><p>Le describes lo que quieres en español y escribe el código contigo.</p></li>
-        <li><div class="pipe__icon" style="--c:#24292F">⌥</div><h3>GitHub</h3><p>Guarda tu código en la nube, con historial de cada cambio.</p></li>
-        <li><div class="pipe__icon" style="--c:#6E56CF">▲</div><h3>Render</h3><p>Toma tu código de GitHub y lo publica con un enlace real.</p></li>
-        <li><div class="pipe__icon" style="--c:#1F8A5B">🌎</div><h3>Tu app en vivo</h3><p>Cada vez que subes un cambio, Render la actualiza sola.</p></li>
+        <li><div class="pipe__icon" style="--c:#D97757"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div><h3>Claude Code</h3><p>Le describes lo que quieres en español y escribe el código contigo.</p></li>
+        <li><div class="pipe__icon" style="--c:#24292F"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4-6 3.5-11.2 7.2"/></svg></div><h3>GitHub</h3><p>Guarda tu código en la nube, con historial de cada cambio.</p></li>
+        <li><div class="pipe__icon" style="--c:#6E56CF"><svg viewBox="0 0 24 24"><path d="M12 3l3.5 6.5L22 12l-6.5 2.5L12 21l-3.5-6.5L2 12l6.5-2.5z"/></svg></div><h3>Render</h3><p>Toma tu código de GitHub y lo publica con un enlace real.</p></li>
+        <li><div class="pipe__icon" style="--c:#1F8A5B"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Tu app en vivo</h3><p>Cada vez que subes un cambio, Render la actualiza sola.</p></li>
       </ol>
 
       <h2 class="section-title">Módulos de la ruta</h2>
@@ -187,15 +205,21 @@
     <section class="view" id="view-ruta" data-view="ruta" hidden>
       <div class="ruta">
         <aside class="stepper" aria-label="Lista de pasos">
+          <p class="stepper__mobile-title">Todos los pasos</p>
           <div class="stepper__head">
             <strong>Paso a paso</strong>
             <span id="stepper-count">0 / 0</span>
           </div>
           <div class="bar"><div class="bar__fill" id="bar-fill"></div></div>
           <ol id="stepper-list"></ol>
+          <div class="stepper__qr">
+            <div class="stepper__qr-code" data-qr="here" aria-hidden="true"></div>
+            <p><strong>Sigue este paso en tu celular</strong>Escanéalo con la cámara y ten las instrucciones a la mano mientras trabajas aquí.</p>
+          </div>
           <button type="button" class="link-btn" id="reset-progress">Reiniciar mi progreso</button>
         </aside>
         <article class="step" id="step" aria-live="polite"></article>
+        <nav class="step-bar" id="step-bar" aria-label="Navegación del paso"></nav>
       </div>
     </section>
 
@@ -272,9 +296,22 @@
     <p class="muted">Los servicios externos (Anthropic, GitHub, Render) cambian sus pantallas con frecuencia. Si algo se ve distinto, busca el botón con el mismo nombre.</p>
   </footer>
 
+  <aside class="qr-dock" id="qr-dock" aria-label="Abrir esta página en tu celular">
+    <button type="button" class="qr-dock__toggle" id="qr-toggle" aria-expanded="true" aria-controls="qr-dock-body">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+      <span>Abrir en el celular</span>
+    </button>
+    <div class="qr-dock__body" id="qr-dock-body">
+      <div class="qr-dock__qr" data-qr="here"></div>
+      <p><strong id="qr-dock-label">Esta página</strong>Escanea con la cámara de tu teléfono.</p>
+    </div>
+  </aside>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="/js/vendor/qrcode.js"></script>
   <script src="/js/content.js"></script>
+  <script src="/js/shots.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>
